@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    image: weather-testing-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      WEATHER_API_KEYS: ${WEATHER_API_KEYS:-test-key-123}
+    restart: unless-stopped
